@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>
+/* language = phone/browser language (Arabic -> Arabic, anything else -> English). ?lang=ar|en or the menu button overrides it */
+(function(){
+  var l='';
+  try{var q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en'){l=q;try{localStorage.setItem('lang',q)}catch(e){}}}catch(e){}
+  if(!l){try{l=localStorage.getItem('lang')||''}catch(e){}}
+  if(l!=='ar'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'en';l=/^ar/i.test(n)?'ar':'en'}
+  window.EN=l==='en';window.LANG=l;
+  var d=document.documentElement;d.lang=l;d.dir=EN?'ltr':'rtl';
+  window.t=function(a,e){return EN?e:a};
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141518">
+<title>كابتن مصطفى أسامة | مدرب و معد بدني</title>
+<meta name="description" content="كابتن مصطفى أسامة، مدرب و معد بدني. اشتغل مع أكتر من 250 كلاينت في كمال الأجسام والكروس فيت وكرة القدم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141518; --surface:#1c1d21; --line:rgba(255,255,255,.09);
+  --gold:#c8a96b; --gold-deep:#8f7545; --text:#ece8e0; --muted:#a19d94;
+  --head:'Cairo','Tajawal',system-ui,sans-serif; --body:'Tajawal','Cairo',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,10vw,120px) 0}
+header,section,footer{position:relative;z-index:1}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:calc(64px + clamp(30px,5vw,56px)) 0 clamp(40px,6vw,70px);text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 50% 22%,rgba(200,169,107,.10),transparent 70%);pointer-events:none}
+.hero-in{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero-text{margin-top:44px}
+.hero-text>*{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-text>:nth-child(1){animation-delay:.35s}
+.hero-text>:nth-child(2){animation-delay:.5s}
+.hero-text>:nth-child(3){animation-delay:.65s}
+@keyframes rise{to{opacity:1;transform:none}}
+h1{font-family:var(--head);font-weight:900;line-height:1.15;font-size:clamp(2.8rem,9vw,5rem);letter-spacing:-.01em}
+h1 small{display:block;font-size:.42em;font-weight:600;color:var(--muted);margin-bottom:6px}
+.role{display:inline-flex;align-items:center;gap:14px;margin:14px 0 26px;color:var(--gold);font-family:var(--head);font-weight:600;font-size:1.1rem}
+.role::before,.role::after{content:"";width:36px;height:1px;background:var(--gold)}
+.bio{max-width:34em;margin-inline:auto;color:#cfcac0;font-size:1.12rem}
+.portrait{position:relative;width:min(400px,97%);opacity:0;animation:rise 1.1s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.portrait::before{content:"";position:absolute;width:118%;aspect-ratio:1;inset-inline-start:-9%;top:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(200,169,107,.55),rgba(143,117,69,.18) 55%,transparent 72%);filter:blur(6px)}
+.frame{position:relative;padding:12px;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.frame img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;background:#1f2024}
+.note{text-align:center;color:var(--muted);padding:30px 20px}
+
+/* ---------- Section heads ---------- */
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.3}
+.head p{color:var(--muted);margin-top:6px}
+.arrows{display:flex;gap:10px;flex-shrink:0}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .25s,color .25s,background .25s}
+.arrows button:hover{border-color:var(--gold);color:var(--gold)}
+.arrows svg{width:20px;height:20px}
+@media(max-width:600px){.arrows{display:none}}
+
+/* ---------- Slider ---------- */
+.results{background:linear-gradient(180deg,transparent,rgba(255,255,255,.025) 20%,rgba(255,255,255,.025) 80%,transparent)}
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 20px 10px;cursor:grab;-webkit-overflow-scrolling:touch}
+.slider::-webkit-scrollbar{display:none}
+.slider.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.card{flex:0 0 auto;height:clamp(380px,62vw,540px);min-width:0;width:fit-content;scroll-snap-align:center;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 50px -28px #000;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(200,169,107,.5)}
+.card img{height:100%;width:auto;max-width:88vw;object-fit:contain;-webkit-user-drag:none}
+.bar{height:3px;border-radius:3px;background:var(--line);margin-top:26px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+
+/* ---------- Social ---------- */
+.social{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(min-width:860px){.social{grid-template-columns:repeat(4,1fr)}}
+.s{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:30px 20px;border-radius:30px;background:linear-gradient(160deg,#212227,#18191d);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s}
+.s::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;inset-inline-end:-50px;bottom:-60px;background:radial-gradient(circle,rgba(200,169,107,.22),transparent 70%);transition:transform .4s}
+.s:hover{transform:translateY(-6px);border-color:rgba(200,169,107,.55)}
+.s:hover::after{transform:scale(1.5)}
+.s .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:rgba(200,169,107,.1);border:1px solid rgba(200,169,107,.28);color:var(--gold)}
+.s svg{width:26px;height:26px}
+.s b{font-family:var(--head);font-size:1.25rem;font-weight:800;line-height:1.3}
+
+
+/* ---------- Top banner ---------- */
+.top{position:fixed;top:0;inset-inline:0;z-index:60;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(20,21,24,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.burger{width:46px;height:46px;border-radius:14px;border:1px solid rgba(200,169,107,.35);background:rgba(200,169,107,.08);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .25s,border-color .25s}
+.burger:hover{background:rgba(200,169,107,.18);border-color:var(--gold)}
+.burger i{display:block;width:22px;height:2px;border-radius:2px;background:var(--gold)}
+.brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);direction:ltr;display:flex;align-items:center;white-space:nowrap;user-select:none}
+.logo-en{display:none;align-items:center;font-family:'Montserrat','Cairo',Impact,sans-serif;font-weight:900;font-size:clamp(1.25rem,5.4vw,1.9rem);letter-spacing:-.04em;line-height:1}
+.logo-en .b1{background:linear-gradient(180deg,#e6cf9d,#a8854a);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}
+.logo-en .b2{margin-left:.08em;color:rgba(236,232,224,.12);-webkit-text-stroke:1.4px #ece8e0;position:relative;z-index:2}
+/* Arabic Kufi logotype */
+.logo-ar{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff}
+.logo-ar .nm{direction:rtl;unicode-bidi:isolate;font-family:'Reem Kufi','Cairo',sans-serif;font-weight:700;font-size:clamp(1.6rem,7.4vw,2.15rem);line-height:1;letter-spacing:0;-webkit-text-stroke:.7px #fff;text-shadow:0 2px 10px rgba(0,0,0,.35);padding-top:2px}
+.logo-ar .sb{display:flex;align-items:center;gap:5px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(.42rem,1.9vw,.5rem);letter-spacing:.1em;line-height:1;text-transform:uppercase}
+.logo-ar .sb::before,.logo-ar .sb::after{content:"";width:3px;height:3px;border-radius:50%;background:#fff;flex:none}
+.logo-ar .sb::before{box-shadow:5px 0 0 #fff;margin-right:5px}
+.logo-ar .sb::after{box-shadow:-5px 0 0 #fff;margin-left:5px}
+html[lang=en] .logo-ar{display:none}
+html[lang=en] .logo-en{display:flex}
+.top .sp{width:46px}
+
+/* ---------- English / LTR ---------- */
+html[dir=ltr]{--hide:-100%;--head:'Montserrat','Cairo',system-ui,sans-serif;--body:'Montserrat','Tajawal',system-ui,sans-serif}
+html[lang=en] body{font-size:16px;line-height:1.75}
+html[lang=en] h1{font-size:clamp(2.2rem,8.4vw,4.4rem);letter-spacing:-.02em}
+html[lang=en] h2{font-size:clamp(1.6rem,4.2vw,2.6rem)}
+.d-lang{margin-top:auto;display:flex;align-items:center;justify-content:center;height:48px;border-radius:16px;border:1px solid rgba(200,169,107,.45);background:rgba(200,169,107,.08);color:var(--gold);font-family:'Cairo','Montserrat',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:background .25s}
+.d-lang:hover{background:rgba(200,169,107,.18)}
+
+/* ---------- Side menu ---------- */
+.ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(310px,84%);z-index:80;padding:22px 18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(170deg,rgba(40,41,47,.92),rgba(20,21,24,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-inline-end:1px solid rgba(200,169,107,.3);transform:translateX(var(--hide,100%));transition:transform .38s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+.menu-open .ov{opacity:1;pointer-events:auto}
+.menu-open .drawer{transform:none;visibility:visible}
+.d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:'Montserrat',sans-serif;font-weight:900;color:var(--gold);letter-spacing:.05em;direction:ltr}
+.d-head button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:1.3rem;cursor:pointer}
+.d-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-family:'Montserrat',var(--head);font-weight:800;font-size:1.05rem;cursor:pointer;text-align:start;direction:ltr;transition:border-color .25s,background .25s,transform .25s}
+.d-item:hover,.d-item.on{border-color:rgba(200,169,107,.6);background:rgba(200,169,107,.1);transform:translateX(-4px)}
+.d-item svg{width:22px;height:22px;color:var(--gold);flex-shrink:0}
+
+/* ---------- 3 glass boxes ---------- */
+.pillars{padding:clamp(30px,5vw,56px) 0 0}
+.pl{display:flex;flex-direction:column;gap:18px;max-width:760px;margin-inline:auto}
+.pc{position:relative;display:flex;align-items:center;gap:20px;padding:26px 24px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;box-shadow:0 24px 50px -30px #000;transition:transform .3s,border-color .3s}
+.pc::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;inset-inline-end:-55px;bottom:-65px;background:radial-gradient(circle,rgba(200,169,107,.22),transparent 70%);transition:transform .4s}
+.pc:hover{transform:translateY(-5px);border-color:rgba(200,169,107,.55)}
+.pc:hover::after{transform:scale(1.5)}
+.pc .ic{width:58px;height:58px;flex-shrink:0;border-radius:19px;display:grid;place-items:center;background:rgba(200,169,107,.1);border:1px solid rgba(200,169,107,.28);color:var(--gold)}
+.pc .ic svg{width:28px;height:28px}
+.pc h3{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.3;margin-bottom:4px}
+.pc p{color:#cfcac0;font-size:1.02rem;line-height:1.7}
+
+/* ---------- Calories page ---------- */
+.calc-page{padding:calc(64px + clamp(30px,6vw,60px)) 0 clamp(50px,8vw,90px);position:relative;z-index:1}
+.calc-title{text-align:center;margin-bottom:30px}
+.calc-title p{color:var(--muted);margin-top:6px}
+.glass{border-radius:30px;padding:clamp(20px,4vw,34px);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 50px -30px #000}
+.cw{max-width:820px;margin-inline:auto;display:flex;flex-direction:column;gap:22px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:620px){.fg{grid-template-columns:1fr 1fr}}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--gold)}
+.fld input,.fld select{width:100%;height:50px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:var(--body);font-size:1.05rem;outline:none;transition:border-color .25s;-moz-appearance:textfield}
+.fld select option{background:#1c1d21;color:var(--text)}
+.fld input:focus,.fld select:focus{border-color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:grid;place-items:center;height:50px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:var(--head);font-weight:700;font-size:1rem;cursor:pointer;transition:all .25s}
+.seg input:checked+label{border-color:var(--gold);background:rgba(200,169,107,.16);color:var(--gold)}
+.seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.seg{position:relative}
+.go{margin-top:20px;width:100%;height:56px;border:0;border-radius:18px;cursor:pointer;font-family:var(--head);font-weight:800;font-size:1.15rem;color:#17181b;background:linear-gradient(180deg,#e0c88f,#b39158);box-shadow:0 14px 30px -14px rgba(200,169,107,.7);transition:transform .2s}
+.go:hover{transform:translateY(-2px)}
+.err{color:#e0907a;text-align:center;margin-top:12px;min-height:1.4em;font-size:.95rem}
+#out{display:none;flex-direction:column;gap:22px}
+#out.show{display:flex}
+.big{text-align:center}
+.big small{display:block;color:var(--muted);font-size:.95rem}
+.big strong{display:block;font-family:'Montserrat',var(--head);font-weight:900;font-size:clamp(2.6rem,10vw,4rem);line-height:1.15;color:var(--gold)}
+.big span{color:#cfcac0}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.m{padding:16px 8px;border-radius:20px;text-align:center;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.m b{display:block;font-family:'Montserrat',var(--head);font-weight:800;font-size:1.6rem;line-height:1.2}
+.m em{display:block;font-style:normal;color:var(--gold);font-family:var(--head);font-weight:700;font-size:.95rem}
+.m span{color:var(--muted);font-size:.85rem}
+.mbar{display:flex;height:10px;border-radius:10px;overflow:hidden;margin-top:18px;background:var(--line)}
+.mbar i{display:block;height:100%}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.sub{grid-template-columns:1fr}}
+.sub h3{font-family:var(--head);font-weight:800;font-size:1.15rem;margin-bottom:6px;color:var(--gold)}
+.sub .v{font-family:'Montserrat',var(--head);font-weight:900;font-size:2rem;line-height:1.2}
+.sub .t{color:#cfcac0;font-size:.98rem;margin-top:4px}
+.gauge{position:relative;height:10px;border-radius:10px;margin-top:20px;background:linear-gradient(90deg,#6aa6d6 0 14%,#7fc48a 14% 40%,#d9b45a 40% 60%,#d9795a 60% 100%)}
+.gauge i{position:absolute;top:-5px;width:4px;height:20px;border-radius:3px;background:#fff;transform:translateX(-50%);transition:left .6s}
+.note2{color:var(--muted);font-size:.88rem;text-align:center}
+
+/* ---------- Floating WhatsApp ---------- */
+.fab{position:fixed;left:16px;bottom:16px;z-index:55;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:30px;color:#17181b;font-family:var(--head);font-weight:800;font-size:1rem;background:linear-gradient(180deg,#e0c88f,#b39158);box-shadow:0 16px 34px -12px rgba(200,169,107,.8),0 0 0 1px rgba(255,255,255,.2) inset;transition:transform .25s}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:26px;height:26px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:30px;border:1px solid rgba(200,169,107,.7);animation:ping 2.4s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.25,1.5);opacity:0}}
+@media(max-width:480px){.fab span{display:none}.fab{padding:0;width:56px;justify-content:center}}
+
+/* ---------- Packages ---------- */
+.pk{display:grid;grid-template-columns:1fr;gap:18px;max-width:760px;margin-inline:auto}
+
+.pkc{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px 24px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;box-shadow:0 24px 50px -30px #000;transition:transform .3s,border-color .3s}
+.pkc::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;inset-inline-end:-60px;top:-70px;background:radial-gradient(circle,rgba(200,169,107,.2),transparent 70%)}
+.pkc:hover{transform:translateY(-5px);border-color:rgba(200,169,107,.55)}
+
+.tag{align-self:flex-start;padding:3px 14px;border-radius:20px;background:rgba(200,169,107,.15);border:1px solid rgba(200,169,107,.4);color:var(--gold);font-family:var(--head);font-weight:700;font-size:.82rem}
+.pkc h3{font-family:var(--head);font-weight:800;font-size:1.5rem;line-height:1.3}
+.pkc .d{color:#cfcac0;font-size:1rem;line-height:1.7}
+.pkc ul{list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}
+.pkc li{display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.6}
+.pkc li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:5px;border-radius:50%;background:rgba(200,169,107,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8a96b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.pkm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--head)}
+.pkm b{color:var(--gold);font-weight:800}
+.pkm span{color:var(--muted);font-size:.95rem}
+.btn{display:grid;place-items:center;height:50px;border-radius:16px;border:1px solid rgba(200,169,107,.6);background:rgba(200,169,107,.12);color:var(--gold);font-family:var(--head);font-weight:800;font-size:1.05rem;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--gold);color:#17181b}
+
+/* ---------- Testimonials ---------- */
+#testi[hidden]{display:none}
+.tg{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.tg{grid-template-columns:repeat(3,1fr)}}
+.tc{padding:26px 22px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tc p{color:#e2ded5;line-height:1.8;margin-bottom:14px}
+.tc b{color:var(--gold);font-family:var(--head)}
+.tc img{width:100%;border-radius:18px;margin-bottom:12px}
+
+/* ---------- FAQ ---------- */
+.fq{max-width:820px;margin-inline:auto;display:flex;flex-direction:column;gap:12px}
+.fq details{border-radius:22px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .25s}
+.fq details[open]{border-color:rgba(200,169,107,.5)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;font-family:var(--head);font-weight:700;font-size:1.08rem}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";flex-shrink:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(200,169,107,.4);font-size:1.3rem;line-height:1;transition:transform .3s}
+.fq details[open] summary::after{transform:rotate(45deg)}
+.fq .a{padding:0 22px 20px;color:#cfcac0;line-height:1.8}
+
+/* ---------- Consultation form ---------- */
+.cf{max-width:820px;margin-inline:auto}
+.cf .fld textarea{width:100%;min-height:90px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:var(--body);font-size:1.05rem;outline:none;resize:vertical}
+.cf .fld textarea:focus,.cf .fld input[type=text]:focus{border-color:var(--gold)}
+.cf .fld input[type=text],.cf .fld input[type=tel]{-moz-appearance:auto}
+
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted);font-size:.95rem}
+footer b{color:var(--gold);font-weight:700}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-text>*,.portrait,.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="top">
+  <button class="burger" id="menuBtn" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+  <div class="brand" aria-label="Mostafa Osama">
+    <div class="logo-ar"><span class="nm">مصطفى أسامة</span><span class="sb">Captain Mostafa Osama</span></div>
+    <div class="logo-en"><span class="b1">MOSTAFA</span><span class="b2">OSAMA</span></div>
+  </div>
+  <span class="sp"></span>
+</div>
+<a class="fab" id="fab" href="https://wa.me/201142078631" target="_blank" rel="noopener" aria-label="تواصل على واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M9.5 8.5c0 3 2.5 5.5 5.5 5.5l1-1.5-1.8-1-.8.7a3 3 0 0 1-1.6-1.6l.7-.8-1-1.8z"/></svg><span>احجز استشارتك</span></a>
+<div class="ov" id="ov"></div>
+<nav class="drawer" id="drawer" aria-label="القائمة الجانبية">
+  <div class="d-head"><span>MENU</span><button id="menuClose" aria-label="إغلاق">&times;</button></div>
+  <button class="d-item on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>
+  <button class="d-item" data-go="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>Calories</button>
+  <button class="d-item" data-go="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg>Contact</button>
+  <button class="d-lang" id="langBtn" type="button"></button>
+</nav>
+
+<div id="homeView">
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="portrait">
+      <div class="frame"><img id="me" alt="" role="presentation" fetchpriority="high"></div>
+    </div>
+    <div class="hero-text">
+      <h1><small>كابتن</small>مصطفى أسامة</h1>
+      <div class="role">مدرب و معد بدني</div>
+      <p class="bio">خبره من 2023 اشتغلت مع اكتر من 250 كلاينت من اول تحسين الايف استايل لحد تصحيح القوام و تحضير البطولات و المنافسة سواء في كمال اجسام او الكروس فيت او كره القدم و رياضات تانية</p>
+    </div>
+  </div>
+</header>
+
+<section class="pillars" id="services">
+  <div class="wrap">
+    <div class="pl rv">
+      <div class="pc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6"/><path d="M8 9l4-2 4 2"/><path d="M12 13l-3 7"/><path d="M12 13l3 7"/></svg></div><div><h3>تقييم القوام</h3><p>تقييم حالة القوام والانحرافات القوامية.</p></div></div>
+      <div class="pc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-6-1-6 4 0 4 3 9 6 9s6-5 6-9c0-5-4-6-6-4z"/><path d="M12 7c0-2 1-3 3-4"/></svg></div><div><h3>التغذية</h3><p>وضع البرنامج الغذائي المناسب للهدف والوقت المتاح لك خلال اليوم.</p></div></div>
+      <div class="pc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></div><div><h3>التمرين</h3><p>برنامج تمرين مناسب لوقتك ولهدفك يوصلك لأحسن نسخة من نفسك.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="head rv"><div><h2>الباقات</h2><p>اختار الباقة اللي تناسب هدفك.</p></div></div>
+    <div class="pk rv"><article class="pkc"><h3>باقة تحضير لمنافسة</h3><p class="d">سواء بطولة كمال أجسام أو إعداد لموسم كرة قدم أو أي رياضة أخرى.</p><ul><li>جدول التغذية</li><li>جدول التمرين</li><li>الفيتنس</li><li>إعداد اللاعب نفسيًا</li></ul><div class="pkm"><b>تواصل للسعر</b><span>مدة الاشتراك: 3 شهور</span></div><a class="btn" href="#" data-pkg="تحضير لمنافسة">اطلب الباقة على واتساب</a></article><article class="pkc"><h3>باقة تغذية بمتابعة</h3><p class="d">اختيار النظام الأنسب للهدف والوقت المتاح.</p><ul><li>نظام غذائي مناسب لهدفك</li><li>متظبط على وقتك خلال اليوم</li><li>متابعة مستمرة</li></ul><div class="pkm"><b>تواصل للسعر</b><span>شهر يتجدد شهريًا</span></div><a class="btn" href="#" data-pkg="تغذية بمتابعة">اطلب الباقة على واتساب</a></article><article class="pkc"><h3>باقة تمرين بمتابعة</h3><p class="d">جدول تمرين متظبط على مستواك.</p><ul><li>جدول تمرين</li><li>توزيع الفوليوم حسب المستوى</li><li>معالجة نقاط الضعف</li></ul><div class="pkm"><b>تواصل للسعر</b><span>مدة الاشتراك: 3 شهور</span></div><a class="btn" href="#" data-pkg="تمرين بمتابعة">اطلب الباقة على واتساب</a></article><article class="pkc"><h3>باقة القوام</h3><p class="d">تقييم القوام ووضع البرامج التأهيلية المناسبة.</p><ul><li>تقييم حالة القوام</li><li>برامج تأهيلية مناسبة</li><li>برامج تأهيل الإصابات</li></ul><div class="pkm"><b>تواصل للسعر</b><span>مدة الاشتراك: شهرين</span></div><a class="btn" href="#" data-pkg="القوام">اطلب الباقة على واتساب</a></article></div>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="wrap head rv">
+    <div>
+      <h2>نتائج وتحولات العملاء</h2>
+      <p>اسحب يمين وشمال عشان تشوف النتايج.</p>
+    </div>
+    <div class="arrows">
+      <button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button id="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="slider rv" id="track" dir="ltr" aria-label="صور تحولات العملاء"></div>
+  <div class="wrap"><div class="bar"><i id="prog"></i></div></div>
+</section>
+
+<section id="testi" hidden>
+  <div class="wrap">
+    <div class="head"><div><h2>آراء العملاء</h2></div></div>
+    <div class="tg" id="tg"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head rv"><div><h2>أسئلة شائعة</h2></div></div>
+    <div class="fq rv"><details><summary>هل البرنامج مناسب للمبتدئين؟</summary><div class="a">أيوه، البرنامج بيتحدد حسب مستواك ونقاط ضعفك، سواء مبتدئ أو متقدم.</div></details><details><summary>هل لازم أكون مشترك في جيم؟</summary><div class="a">مش شرط. ابعتلي الأدوات والمكان المتاحين عندك وأظبطلك البرنامج عليهم.</div></details><details><summary>هل بتشتغل مع البنات؟</summary><div class="a">أيوه، البرامج متاحة للرجال والبنات.</div></details><details><summary>هل البرنامج بيتظبط على وقتي؟</summary><div class="a">أيوه، التمرين والتغذية بيتحددوا حسب هدفك والوقت المتاح ليك خلال اليوم.</div></details><details><summary>لو عندي إصابة أو انحراف في القوام أعمل إيه؟</summary><div class="a">باقة القوام مخصوص لده: تقييم لحالتك وبرامج تأهيلية مناسبة وبرامج لتأهيل الإصابات.</div></details><details><summary>إزاي أعرف الأسعار وأشترك؟</summary><div class="a">الأسعار بتتحدد حسب الباقة وهدفك. اضغط على زرار واتساب أو املأ فورم الاستشارة وهرد عليك.</div></details></div>
+  </div>
+</section>
+
+<section id="consult">
+  <div class="wrap">
+    <div class="head rv"><div><h2>احجز استشارتك</h2><p>املأ البيانات وهتوصلني على واتساب جاهزة.</p></div></div>
+    <div class="cf rv"><div class="glass"><div class="fg">
+        <div class="fld full"><label for="cn">الاسم</label><input id="cn" type="text" autocomplete="name" placeholder="اسمك"></div>
+        <div class="fld full"><label for="cg">الهدف / الباقة</label>
+          <select id="cg"><option>تحضير لمنافسة</option><option>تغذية بمتابعة</option><option>تمرين بمتابعة</option><option>القوام</option><option>لسه مش متأكد</option></select></div>
+        <div class="fld"><label for="ca">السن</label><input id="ca" type="number" inputmode="numeric" placeholder="سنة"></div>
+        <div class="fld"><label for="ch">الطول (سم)</label><input id="ch" type="number" inputmode="decimal" placeholder="سم"></div>
+        <div class="fld"><label for="cw2">الوزن (كجم)</label><input id="cw2" type="number" inputmode="decimal" placeholder="كجم"></div>
+        <div class="fld full"><label for="cd">عدد أيام التمرين في الأسبوع</label>
+          <select id="cd"><option>1-2</option><option>3</option><option selected>4</option><option>5</option><option>6-7</option></select></div>
+        <div class="fld full"><label for="cx">إصابات أو أمراض أو ملاحظات (اختياري)</label><textarea id="cx" placeholder="اكتب هنا..."></textarea></div>
+      </div>
+      <button class="go" id="cs">ابعت على واتساب</button>
+      <div class="err" id="cerr" role="alert"></div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head rv"><div><h2>تواصل مع الكابتن</h2></div></div>
+    <div class="social rv">
+      <a class="s" href="https://wa.me/201142078631" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M9.5 8.5c0 3 2.5 5.5 5.5 5.5l1-1.5-1.8-1-.8.7a3 3 0 0 1-1.6-1.6l.7-.8-1-1.8z"/></svg></div>
+        <div><b>واتساب</b></div>
+      </a>
+      <a class="s" href="https://www.instagram.com/_mostafa.osama?mdxt=MWZqNXExMjU4NTVlcQ==" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></div>
+        <div><b>انستجرام</b></div>
+      </a>
+      <a class="s" href="https://www.facebook.com/share/1ZhserBwbi/" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <div><b>فيسبوك</b></div>
+      </a>
+      <a class="s" href="https://tiktok.com/@_mostafaosama" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M15 3c.3 2.5 2 4.2 4.5 4.5"/></svg></div>
+        <div><b>تيك توك</b></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">جميع الحقوق محفوظة &copy; <span id="yr">2026</span> <b>كابتن مصطفى أسامة</b></div></footer>
+
+</div><!-- /homeView -->
+
+<div id="calView" hidden>
+<main class="calc-page"><div class="wrap">
+  <div class="calc-title"><h2>حاسبة السعرات</h2><p>احسب سعراتك وماكروز يومك ومياهك ومؤشر كتلة جسمك.</p></div>
+  <div class="cw">
+    <div class="glass">
+      <div class="fg">
+        <div class="fld full"><label>الجنس</label>
+          <div class="seg"><input type="radio" name="sex" id="sm" value="m" checked><label for="sm">ذكر</label><input type="radio" name="sex" id="sf" value="f"><label for="sf">أنثى</label></div></div>
+        <div class="fld"><label for="age">السن</label><input id="age" type="number" inputmode="numeric" min="10" max="100" placeholder="سنة"></div>
+        <div class="fld"><label for="ht">الطول (سم)</label><input id="ht" type="number" inputmode="decimal" min="100" max="250" placeholder="سم"></div>
+        <div class="fld"><label for="wt">الوزن (كجم)</label><input id="wt" type="number" inputmode="decimal" min="30" max="300" placeholder="كجم"></div>
+        <div class="fld full"><label for="act">معدل النشاط</label>
+          <select id="act">
+            <option value="1.2">خامل (بدون تمرين، شغل مكتبي)</option>
+            <option value="1.375">نشاط خفيف (تمرين 1-3 أيام في الأسبوع)</option>
+            <option value="1.55" selected>نشاط متوسط (تمرين 3-5 أيام في الأسبوع)</option>
+            <option value="1.725">نشاط عالي (تمرين 6-7 أيام في الأسبوع)</option>
+            <option value="1.9">نشاط عالي جدًا (تمرين مرتين يوميًا أو شغل بدني شاق)</option>
+          </select></div>
+        <div class="fld full"><label>الهدف</label>
+          <div class="seg"><input type="radio" name="goal" id="gg" value="gain" checked><label for="gg">زيادة وزن (تضخيم)</label><input type="radio" name="goal" id="gl" value="lose"><label for="gl">خسارة وزن (تنشيف)</label></div></div>
+      </div>
+      <button class="go" id="calc">احسب</button>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+
+    <div id="out">
+      <div class="glass">
+        <div class="big"><small>السعرات اليومية المطلوبة</small><strong id="kc">0</strong><span id="kcn"></span></div>
+        <div class="mbar"><i id="bc" style="background:#c8a96b"></i><i id="bp" style="background:#ece8e0"></i><i id="bf" style="background:#8f7545"></i></div>
+        <div class="mg">
+          <div class="m"><em>كارب</em><b id="gc">0</b><span id="pc2"></span></div>
+          <div class="m"><em>بروتين</em><b id="gp">0</b><span id="pp"></span></div>
+          <div class="m"><em>دهون صحية</em><b id="gf">0</b><span id="pf"></span></div>
+        </div>
+      </div>
+      <div class="sub">
+        <div class="glass"><h3>كمية المياه</h3><div class="v" id="wa">0</div><div class="t">لتر في اليوم (الوزن × 30 ÷ 1000)</div></div>
+        <div class="glass"><h3>مؤشر كتلة الجسم</h3><div class="v" id="bm">0</div><div class="t" id="bs"></div>
+          <div class="gauge"><i id="bk" style="left:0"></i></div></div>
+      </div>
+      <p class="note2">الأرقام دي تقديرية وبتتظبط حسب استجابة جسمك.</p>
+    </div>
+  </div>
+</div></main>
+</div>
+
+<script>
+/* ---------- language: translate the page when the phone language is not Arabic ---------- */
+(function(){
+  var btn=document.getElementById('langBtn');
+  btn.textContent=EN?'العربية':'English';
+  btn.onclick=function(){var o=EN?'ar':'en';try{localStorage.setItem('lang',o)}catch(e){}location.href=location.pathname+'?lang='+o+location.hash};
+  if(!EN)return;
+  var D={"كابتن": "Coach", "مصطفى أسامة": "Mostafa Osama", "مدرب و معد بدني": "Fitness Coach & Physical Trainer", "خبره من 2023 اشتغلت مع اكتر من 250 كلاينت من اول تحسين الايف استايل لحد تصحيح القوام و تحضير البطولات و المنافسة سواء في كمال اجسام او الكروس فيت او كره القدم و رياضات تانية": "Coaching since 2023. I've worked with 250+ clients, from improving lifestyle to correcting posture and preparing for championships and competition, whether in bodybuilding, CrossFit, football or other sports.", "تقييم القوام": "Posture Assessment", "تقييم حالة القوام والانحرافات القوامية.": "Assessing your posture and any postural deviations.", "التغذية": "Nutrition", "وضع البرنامج الغذائي المناسب للهدف والوقت المتاح لك خلال اليوم.": "A nutrition plan built around your goal and the time you have during the day.", "التمرين": "Training", "برنامج تمرين مناسب لوقتك ولهدفك يوصلك لأحسن نسخة من نفسك.": "A training program that fits your schedule and goal and gets you to your best self.", "الباقات": "Packages", "اختار الباقة اللي تناسب هدفك.": "Pick the package that fits your goal.", "باقة تحضير لمنافسة": "Competition Prep Package", "سواء بطولة كمال أجسام أو إعداد لموسم كرة قدم أو أي رياضة أخرى.": "Whether it's a bodybuilding show, a football season, or any other sport.", "جدول التغذية": "Nutrition plan", "جدول التمرين": "Training plan", "الفيتنس": "Fitness conditioning", "إعداد اللاعب نفسيًا": "Mental preparation", "تواصل للسعر": "Contact for price", "مدة الاشتراك: 3 شهور": "Duration: 3 months", "مدة الاشتراك: شهرين": "Duration: 2 months", "باقة تغذية بمتابعة": "Nutrition Coaching Package", "اختيار النظام الأنسب للهدف والوقت المتاح.": "Choosing the best system for your goal and available time.", "نظام غذائي مناسب لهدفك": "Diet plan matched to your goal", "متظبط على وقتك خلال اليوم": "Fitted to your daily schedule", "متابعة مستمرة": "Ongoing follow-up", "شهر يتجدد شهريًا": "Monthly, renews every month", "باقة تمرين بمتابعة": "Training Coaching Package", "جدول تمرين متظبط على مستواك.": "A training plan tailored to your level.", "جدول تمرين": "Training plan", "توزيع الفوليوم حسب المستوى": "Volume distribution by level", "معالجة نقاط الضعف": "Addressing weak points", "باقة القوام": "Posture Package", "تقييم القوام ووضع البرامج التأهيلية المناسبة.": "Posture assessment and suitable corrective programs.", "تقييم حالة القوام": "Posture assessment", "برامج تأهيلية مناسبة": "Suitable corrective programs", "برامج تأهيل الإصابات": "Injury rehab programs", "اطلب الباقة على واتساب": "Order on WhatsApp", "تحضير لمنافسة": "Competition Prep", "تغذية بمتابعة": "Nutrition Coaching", "تمرين بمتابعة": "Training Coaching", "القوام": "Posture", "لسه مش متأكد": "Not sure yet", "نتائج وتحولات العملاء": "Client Results & Transformations", "اسحب يمين وشمال عشان تشوف النتايج.": "Swipe left and right to see the results.", "السابق": "Previous", "التالي": "Next", "صور تحولات العملاء": "Client transformation photos", "أسئلة شائعة": "FAQ", "هل البرنامج مناسب للمبتدئين؟": "Is the program suitable for beginners?", "أيوه، البرنامج بيتحدد حسب مستواك ونقاط ضعفك، سواء مبتدئ أو متقدم.": "Yes, the program is built around your level and weak points, whether you're a beginner or advanced.", "هل لازم أكون مشترك في جيم؟": "Do I need a gym membership?", "مش شرط. ابعتلي الأدوات والمكان المتاحين عندك وأظبطلك البرنامج عليهم.": "Not necessarily. Send me the equipment and space you have and I'll tailor the program to it.", "هل بتشتغل مع البنات؟": "Do you train women?", "أيوه، البرامج متاحة للرجال والبنات.": "Yes, programs are available for both men and women.", "هل البرنامج بيتظبط على وقتي؟": "Does the program fit my schedule?", "أيوه، التمرين والتغذية بيتحددوا حسب هدفك والوقت المتاح ليك خلال اليوم.": "Yes, training and nutrition are set around your goal and the time you have during the day.", "لو عندي إصابة أو انحراف في القوام أعمل إيه؟": "What if I have an injury or a posture problem?", "باقة القوام مخصوص لده: تقييم لحالتك وبرامج تأهيلية مناسبة وبرامج لتأهيل الإصابات.": "The Posture package is made for exactly that: an assessment of your case, suitable corrective programs, and injury rehab programs.", "إزاي أعرف الأسعار وأشترك؟": "How do I find out the prices and subscribe?", "الأسعار بتتحدد حسب الباقة وهدفك. اضغط على زرار واتساب أو املأ فورم الاستشارة وهرد عليك.": "Prices depend on the package and your goal. Tap the WhatsApp button or fill out the consultation form and I'll get back to you.", "احجز استشارتك": "Book Your Consultation", "املأ البيانات وهتوصلني على واتساب جاهزة.": "Fill in your details and they'll reach me on WhatsApp, ready to go.", "الاسم": "Name", "اسمك": "Your name", "الهدف / الباقة": "Goal / Package", "السن": "Age", "سنة": "years", "الطول (سم)": "Height (cm)", "سم": "cm", "الوزن (كجم)": "Weight (kg)", "كجم": "kg", "عدد أيام التمرين في الأسبوع": "Training days per week", "إصابات أو أمراض أو ملاحظات (اختياري)": "Injuries, conditions or notes (optional)", "اكتب هنا...": "Write here...", "ابعت على واتساب": "Send on WhatsApp", "تواصل مع الكابتن": "Contact the Coach", "واتساب": "WhatsApp", "انستجرام": "Instagram", "فيسبوك": "Facebook", "تيك توك": "TikTok", "تواصل على واتساب": "Chat on WhatsApp", "القائمة": "Menu", "القائمة الجانبية": "Side menu", "إغلاق": "Close", "جميع الحقوق محفوظة ©": "All rights reserved ©", "كابتن مصطفى أسامة": "Coach Mostafa Osama", "حاسبة السعرات": "Calorie Calculator", "احسب سعراتك وماكروز يومك ومياهك ومؤشر كتلة جسمك.": "Calculate your calories, daily macros, water intake and BMI.", "الجنس": "Gender", "ذكر": "Male", "أنثى": "Female", "معدل النشاط": "Activity level", "خامل (بدون تمرين، شغل مكتبي)": "Sedentary (no exercise, desk job)", "نشاط خفيف (تمرين 1-3 أيام في الأسبوع)": "Light activity (exercise 1-3 days/week)", "نشاط متوسط (تمرين 3-5 أيام في الأسبوع)": "Moderate activity (exercise 3-5 days/week)", "نشاط عالي (تمرين 6-7 أيام في الأسبوع)": "High activity (exercise 6-7 days/week)", "نشاط عالي جدًا (تمرين مرتين يوميًا أو شغل بدني شاق)": "Very high activity (twice-daily training or physically demanding job)", "الهدف": "Goal", "زيادة وزن (تضخيم)": "Weight gain (bulking)", "خسارة وزن (تنشيف)": "Weight loss (cutting)", "احسب": "Calculate", "السعرات اليومية المطلوبة": "Daily calories needed", "كارب": "Carbs", "بروتين": "Protein", "دهون صحية": "Healthy fats", "كمية المياه": "Water intake", "لتر في اليوم (الوزن × 30 ÷ 1000)": "liters per day (weight × 30 ÷ 1000)", "مؤشر كتلة الجسم": "Body Mass Index (BMI)", "الأرقام دي تقديرية وبتتظبط حسب استجابة جسمك.": "These numbers are estimates and get adjusted based on how your body responds.", "كابتن مصطفى أسامة | مدرب و معد بدني": "Coach Mostafa Osama | Fitness Coach & Physical Trainer", "كابتن مصطفى أسامة، مدرب و معد بدني. اشتغل مع أكتر من 250 كلاينت في كمال الأجسام والكروس فيت وكرة القدم.": "Coach Mostafa Osama, fitness coach and physical trainer. Has worked with 250+ clients in bodybuilding, CrossFit and football."};
+  function tr(s){var k=s.trim();if(!k||!D.hasOwnProperty(k))return s;return s.replace(k,D[k])}
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return(p==='SCRIPT'||p==='STYLE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),ns=[],n;
+  while(n=w.nextNode())ns.push(n);
+  ns.forEach(function(n){var v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+  document.querySelectorAll('[placeholder],[aria-label],[alt],[data-pkg]').forEach(function(el){
+    ['placeholder','aria-label','alt','data-pkg'].forEach(function(a){if(el.hasAttribute(a)){var o=el.getAttribute(a);if(a==='aria-label'&&o==='Mostafa Osama')return;el.setAttribute(a,tr(o))}});
+  });
+  document.title=D[document.title.trim()]||document.title;
+  var md=document.querySelector('meta[name=description]');if(md)md.content=D[md.content.trim()]||md.content;
+})();
+</script>
+<script>
+(function(){
+  var ME="https://c.top4top.io/p_3969lxc5f0.png";
+  var imgs=[
+    "https://l.top4top.io/p_3969ad2kr1.jpg","https://k.top4top.io/p_39691qkh90.jpg",
+    "https://i.top4top.io/p_3969vzazd0.jpg",
+    "https://l.top4top.io/p_3969tsya13.jpg","https://a.top4top.io/p_3744zh6qs7.jpg", "https://j.top4top.io/p_3969pp1mq1.jpg", "https://k.top4top.io/p_3969u3gyl2.jpg",
+    "https://l.top4top.io/p_3744q7qee6.jpg","https://j.top4top.io/p_37447m1fu4.jpg",
+    "https://i.top4top.io/p_3744tdsee3.png","https://h.top4top.io/p_3744572wa2.jpg","https://g.top4top.io/p_3744f3ofx1.jpg",
+    "https://f.top4top.io/p_3744b5mid0.jpg","https://d.top4top.io/p_3744fescm0.png","https://e.top4top.io/p_3744jchdp1.jpg",
+    "https://f.top4top.io/p_3744geb9f2.jpg","https://g.top4top.io/p_3744x1ahg3.jpg",
+    "https://b.top4top.io/p_3744lqmet8.jpg","https://c.top4top.io/p_37440fel59.jpg"
+  ];
+  var track=document.getElementById('track'), prog=document.getElementById('prog');
+
+  /* loads an image trying: direct (no referrer) -> direct (normal) -> 3 image proxies */
+  function bare(u){return u.replace(/^https?:\/\//,'')}
+  function load(im,src,fail){
+    var t=[
+      function(){im.referrerPolicy='no-referrer';im.src=src},
+      function(){im.removeAttribute('referrerpolicy');im.src=src},
+      function(){im.referrerPolicy='no-referrer';im.src='https://wsrv.nl/?url='+encodeURIComponent(bare(src))},
+      function(){im.referrerPolicy='no-referrer';im.src='https://images.weserv.nl/?url='+encodeURIComponent(bare(src))},
+      function(){im.referrerPolicy='no-referrer';im.src='https://i0.wp.com/'+bare(src)}
+    ],i=0;
+    im.onerror=function(){i++;if(i<t.length)t[i]();else if(fail)fail()};
+    t[0]();
+  }
+  load(document.getElementById('me'),ME);
+
+  imgs.forEach(function(src,i){
+    var c=document.createElement('div'); c.className='card';
+    var im=new Image(); im.alt=t('تحول أحد عملاء الكابتن رقم '+(i+1),'Client transformation #'+(i+1)); im.draggable=false;
+    c.appendChild(im); track.appendChild(c);
+    load(im,src,function(){
+      c.remove();update();
+      if(!track.children.length&&!document.getElementById('nf')){
+        var n=document.createElement('p');n.id='nf';n.className='note';n.dir=EN?'ltr':'rtl';
+        n.textContent=t('الصور مش بتتحمّل. افتح الملف من متصفح على جهازك وتأكد إن الإنترنت شغال.','Images are not loading. Open the page in a browser and make sure your internet is working.');
+        track.after(n);
+      }
+    });
+  });
+
+  function step(){return Math.max(track.clientWidth*0.7,240)}
+  function update(){
+    var max=track.scrollWidth-track.clientWidth;
+    prog.style.width=(max>0?Math.min(100,(track.scrollLeft/max)*100):100)+'%';
+  }
+  track.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+
+  document.getElementById('prev').onclick=function(){track.scrollBy({left:-step(),behavior:'smooth'})};
+  document.getElementById('next').onclick=function(){track.scrollBy({left:step(),behavior:'smooth'})};
+
+  /* mouse drag (touch uses native swipe) */
+  var down=false,sx=0,sl=0,moved=false;
+  track.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse')return;
+    down=true;moved=false;sx=e.clientX;sl=track.scrollLeft;
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down)return;
+    var d=e.clientX-sx;
+    if(Math.abs(d)>5){moved=true;track.classList.add('drag')}
+    if(moved)track.scrollLeft=sl-d;
+  });
+  window.addEventListener('pointerup',function(){
+    if(!down)return;down=false;track.classList.remove('drag');
+  });
+
+  /* gentle autoplay, paused on interaction */
+  var paused=false,resume;
+  function hold(){paused=true;clearTimeout(resume)}
+  function release(){clearTimeout(resume);resume=setTimeout(function(){paused=false},4000)}
+  ['mouseenter','touchstart','focusin'].forEach(function(ev){track.addEventListener(ev,hold,{passive:true})});
+  ['mouseleave','touchend','focusout'].forEach(function(ev){track.addEventListener(ev,release,{passive:true})});
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm){
+    setInterval(function(){
+      if(paused||document.hidden)return;
+      var max=track.scrollWidth-track.clientWidth;
+      if(track.scrollLeft>=max-6)track.scrollTo({left:0,behavior:'smooth'});
+      else track.scrollBy({left:step(),behavior:'smooth'});
+    },3600);
+  }
+
+  /* section reveal */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+    },{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  } else rv.forEach(function(el){el.classList.add('on')});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* background: drifting molecules (steroid rings, benzene ring, peptide chain) */
+  /*GEO*/
+  function poly(x,y,n,a0,sg){var R=1/(2*Math.sin(Math.PI/n)),p=[];for(var k=0;k<n;k++){var a=a0+sg*k*2*Math.PI/n;p.push([x+R*Math.cos(a),y+R*Math.sin(a)])}return p}
+  function fuse(r,i,n){
+    var P=r[i],Q=r[(i+1)%r.length],mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,dx=Q[0]-P[0],dy=Q[1]-P[1],gx=0,gy=0;
+    r.forEach(function(v){gx+=v[0]/r.length;gy+=v[1]/r.length});
+    var nx=-dy,ny=dx; if(nx*(mx-gx)+ny*(my-gy)<0){nx=-nx;ny=-ny}
+    var ap=1/(2*Math.tan(Math.PI/n)),c=[mx+nx*ap,my+ny*ap],a0=Math.atan2(P[1]-c[1],P[0]-c[0]);
+    var p=poly(c[0],c[1],n,a0,1);
+    if(Math.hypot(p[1][0]-Q[0],p[1][1]-Q[1])>.01)p=poly(c[0],c[1],n,a0,-1);
+    return p;
+  }
+  function center(sh){var x=0,y=0;sh.pts.forEach(function(v){x+=v[0];y+=v[1]});x/=sh.pts.length;y/=sh.pts.length;sh.pts=sh.pts.map(function(v){return[v[0]-x,v[1]-y]});return sh}
+  function graph(rings){
+    var pts=[],bonds=[];
+    function id(v){for(var i=0;i<pts.length;i++)if(Math.hypot(pts[i][0]-v[0],pts[i][1]-v[1])<.02)return i;pts.push(v);return pts.length-1}
+    rings.forEach(function(r){for(var k=0;k<r.length;k++){var a=id(r[k]),b=id(r[(k+1)%r.length]);
+      if(!bonds.some(function(e){return(e[0]==a&&e[1]==b)||(e[0]==b&&e[1]==a)}))bonds.push([a,b])}});
+    return center({pts:pts,bonds:bonds});
+  }
+  var r1=poly(0,0,6,0,1),r2=fuse(r1,1,6),r3=fuse(r2,2,6),r4=fuse(r3,2,5);
+  var steroid=graph([r1,r2,r3,r4]), ring=graph([poly(0,0,6,Math.PI/6,1)]);
+  var cp=[],cb=[];
+  for(var i=0;i<6;i++){cp.push([i*.87,(i%2)*.5]);if(i)cb.push([i-1,i])}
+  for(var j=0;j<6;j+=2){cp.push([j*.87,-.9]);cb.push([j,cp.length-1])}
+  var chain=center({pts:cp,bonds:cb});
+  /*END*/
+  var cv=document.getElementById('bg'),g=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),M=[],last=0;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+  function init(){
+    var n=W<700?7:12,sh=[steroid,chain,ring,steroid],cols=W<700?2:3,rows=Math.ceil(n/cols);M=[];
+    for(var k=0;k<n;k++){
+      var col=k%cols,row=Math.floor(k/cols);
+      var cellW=W/cols,cellH=H/rows;
+      M.push({s:sh[k%4],x:cellW*(col+.5)+(row%2?cellW*.12:-cellW*.12),
+        y:cellH*(row+.5),sc:30+(k%3)*5,a:(k%4)*Math.PI/2,
+        vx:5.5,vy:2.2,w:(k%2?1:-1)*.018,al:.18});
+    }
+  }
+  function draw(m){
+    var c=Math.cos(m.a),s=Math.sin(m.a),q=m.s.pts.map(function(v){return[m.x+(v[0]*c-v[1]*s)*m.sc,m.y+(v[0]*s+v[1]*c)*m.sc]});
+    g.strokeStyle='rgba(200,169,107,'+m.al+')';g.lineWidth=1.3;g.beginPath();
+    m.s.bonds.forEach(function(b){g.moveTo(q[b[0]][0],q[b[0]][1]);g.lineTo(q[b[1]][0],q[b[1]][1])});g.stroke();
+    g.fillStyle='rgba(200,169,107,'+(m.al*1.8)+')';
+    q.forEach(function(v){g.beginPath();g.arc(v[0],v[1],2.4,0,6.283);g.fill()});
+  }
+  function frame(t){
+    var dt=Math.min((t-last)/1000,.05);last=t;g.clearRect(0,0,W,H);
+    M.forEach(function(m){
+      m.x+=m.vx*dt;m.y+=m.vy*dt;m.a+=m.w*dt;var e=m.sc*3;
+      if(m.x<-e)m.x=W+e;if(m.x>W+e)m.x=-e;if(m.y<-e)m.y=H+e;if(m.y>H+e)m.y=-e;
+      draw(m);
+    });
+    if(!calm)requestAnimationFrame(frame);
+  }
+  size();init();window.addEventListener('resize',function(){size();init();if(calm)frame(0)});
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- menu + views + calculator ---------- */
+(function(){
+  var B=document.body,hv=document.getElementById('homeView'),cv2=document.getElementById('calView'),items=document.querySelectorAll('.d-item');
+  function menu(o){B.classList.toggle('menu-open',o);document.getElementById('menuBtn').setAttribute('aria-expanded',o)}
+  function view(v,scrollTo){
+    var cal=v==='cal';hv.hidden=cal;cv2.hidden=!cal;
+    items.forEach(function(i){i.classList.toggle('on',i.dataset.go===(cal?'cal':'home'))});
+    menu(false);
+    if(cal){window.scrollTo(0,0);history.replaceState(null,'','#calories')}
+    else{history.replaceState(null,'',location.pathname+location.search);
+      if(scrollTo){setTimeout(function(){var el=document.getElementById(scrollTo);if(el)el.scrollIntoView({behavior:'smooth'})},50)}else window.scrollTo(0,0)}
+  }
+  document.getElementById('menuBtn').onclick=function(){menu(true)};
+  document.getElementById('menuClose').onclick=function(){menu(false)};
+  document.getElementById('ov').onclick=function(){menu(false)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  items.forEach(function(i){i.onclick=function(){var g=i.dataset.go;if(g==='cal')view('cal');else if(g==='contact')view('home','contact');else view('home')}});
+  if(location.hash==='#calories')view('cal');
+
+  function $(id){return document.getElementById(id)}
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  $('calc').onclick=function(){
+    var sex=document.querySelector('input[name=sex]:checked').value,goal=document.querySelector('input[name=goal]:checked').value,
+        age=+$('age').value,h=+$('ht').value,w=+$('wt').value,act=+$('act').value,err=$('err');
+    if(!(age>=10&&age<=100)||!(h>=100&&h<=250)||!(w>=30&&w<=300)){err.textContent=t('من فضلك اكتب السن والطول والوزن بشكل صحيح.','Please enter a valid age, height and weight.');$('out').classList.remove('show');return}
+    err.textContent='';
+    var bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161),tdee=bmr*act,gain=goal==='gain',kc=tdee+(gain?500:-500);
+    if(kc<1200)kc=1200;
+    var r=gain?[55,25,20]:[30,35,35];
+    var gc=kc*r[0]/100/4,gp=kc*r[1]/100/4,gf=kc*r[2]/100/9;
+    $('kc').textContent=fmt(kc);
+    $('kcn').textContent=t('سعر حراري / يوم ('+(gain?'زيادة وزن':'خسارة وزن')+') — معدل الثبات: '+fmt(tdee),'kcal / day ('+(gain?'weight gain':'weight loss')+') — maintenance: '+fmt(tdee));
+    var gm=t(' جم',' g');$('gc').textContent=fmt(gc)+gm;$('gp').textContent=fmt(gp)+gm;$('gf').textContent=fmt(gf)+gm;
+    var pk=t('% من السعرات','% of calories');$('pc2').textContent=r[0]+pk;$('pp').textContent=r[1]+pk;$('pf').textContent=r[2]+pk;
+    $('bc').style.width=r[0]+'%';$('bp').style.width=r[1]+'%';$('bf').style.width=r[2]+'%';
+    $('wa').textContent=(w*30/1000).toFixed(1);
+    var bmi=w/Math.pow(h/100,2),st,tx;
+    if(bmi<18.5){st=t('نحافة','Underweight');tx=t('وزنك أقل من الطبيعي.','Your weight is below normal.')}
+    else if(bmi<25){st=t('وزن سليم','Healthy weight');tx=t('وزنك في المعدل الطبيعي.','Your weight is in the normal range.')}
+    else if(bmi<30){st=t('زيادة وزن','Overweight');tx=t('وزنك أعلى من الطبيعي.','Your weight is above normal.')}
+    else{st=t('سمنة','Obese');tx=t('وزنك في نطاق السمنة.','Your weight is in the obesity range.')}
+    $('bm').textContent=bmi.toFixed(1);$('bs').textContent=st+' — '+tx;
+    var pos=Math.max(0,Math.min(100,(bmi-15)/(40-15)*100));
+    $('bk').style.left=pos+'%';
+    $('out').classList.add('show');
+    $('out').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+})();
+
+/* ---------- whatsapp helpers, testimonials, form ---------- */
+(function(){
+  var NUM='201142078631';
+  function wa(t){window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(t),'_blank','noopener')}
+  document.querySelectorAll('[data-pkg]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();wa(t('أهلاً كابتن مصطفى، عايز أستفسر عن باقة '+a.dataset.pkg,'Hi Coach Mostafa, I would like to ask about the '+a.dataset.pkg+' package'))});
+  });
+  /* testimonials: fill this array to show the section */
+  var T=[ /* {name:'اسم العميل',text:'رأي العميل',img:'رابط صورة سكرين شوت (اختياري)'} */ ];
+  if(T.length){
+    var g=document.getElementById('tg');
+    T.forEach(function(t){
+      var d=document.createElement('div');d.className='tc';
+      if(t.img){var im=document.createElement('img');im.src=t.img;im.alt=t('رأي عميل','Client review');im.loading='lazy';d.appendChild(im)}
+      if(t.text){var p=document.createElement('p');p.textContent=t.text;d.appendChild(p)}
+      var b=document.createElement('b');b.textContent=t.name||'';d.appendChild(b);g.appendChild(d);
+    });
+    document.getElementById('testi').hidden=false;
+  }
+  document.getElementById('cs').onclick=function(){
+    var n=document.getElementById('cn').value.trim(),err=document.getElementById('cerr');
+    if(!n){err.textContent=t('من فضلك اكتب اسمك.','Please enter your name.');return}
+    err.textContent='';
+    var v=function(i){return document.getElementById(i).value.trim()};
+    var m=EN?('Hi Coach Mostafa 👋\nMy name: '+n+'\nGoal/Package: '+v('cg')+
+      (v('ca')?'\nAge: '+v('ca'):'')+(v('ch')?'\nHeight: '+v('ch')+' cm':'')+(v('cw2')?'\nWeight: '+v('cw2')+' kg':'')+
+      '\nTraining days: '+v('cd')+(v('cx')?'\nNotes: '+v('cx'):'')):
+      ('أهلاً كابتن مصطفى 👋\nاسمي: '+n+'\nالهدف/الباقة: '+v('cg')+
+      (v('ca')?'\nالسن: '+v('ca'):'')+(v('ch')?'\nالطول: '+v('ch')+' سم':'')+(v('cw2')?'\nالوزن: '+v('cw2')+' كجم':'')+
+      '\nأيام التمرين: '+v('cd')+(v('cx')?'\nملاحظات: '+v('cx'):''));
+    wa(m);
+  };
+})();
+</script>
+</body>
+</html>
